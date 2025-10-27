@@ -1,0 +1,186 @@
+/* ===== ESTRUCTURA GENERAL ===== */
+.root {
+    -fx-font-family: "Segoe UI", Roboto, sans-serif;
+    -fx-background-color: linear-gradient(to bottom right, #eef2f7, #fafbfc);
+}
+/* ===== Estructura general ===== */
+.root {
+    -fx-background-color: linear-gradient(to bottom right, #eef2f7, #fafbfc);
+    -fx-font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+/* ===== Menú lateral ===== */
+.menu-lateral {
+    -fx-background-color: #2C3E50;
+    -fx-padding: 25 15;
+    -fx-spacing: 20;
+    -fx-alignment: TOP_CENTER;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 15, 0, 0, 3);
+}
+
+.menu-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+/* ===== Botones del menú ===== */
+.menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ecf0f1;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-pref-width: 160;
+    -fx-padding: 10 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+    -fx-transition: 0.3s;
+}
+
+.menu-btn:hover {
+    -fx-background-color: #34495E;
+}
+
+.menu-btn:focused {
+    -fx-background-color: #5a7fff;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(90,127,255,0.3), 8, 0, 0, 3);
+}
+
+/* ===== Botón de cierre de sesión ===== */
+.logout-btn {
+    -fx-background-color: linear-gradient(to right, #e74c3c, #ff6b6b);
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-pref-width: 160;
+    -fx-padding: 10 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.logout-btn:hover {
+    -fx-background-color: linear-gradient(to right, #c0392b, #ff4d4d);
+}
+
+/* ===== Contenido principal ===== */
+.contenido-principal {
+    -fx-background-color: #ECF0F1;
+    -fx-padding: 30;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+/* ===== TÍTULO DEL MENÚ ===== */
+.menu-title {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;          /* tamaño más grande */
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 5 0;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+    -fx-font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+
+
+/* ===== MENÚ LATERAL ===== */
+#menuLateral {
+    -fx-background-color: #2C3E50;
+    -fx-padding: 25 15;
+    -fx-spacing: 12;
+    -fx-alignment: TOP_CENTER;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 10, 0, 0, 3);
+}
+
+/* ===== BOTONES DEL MENÚ ===== */
+#menuLateral .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ecf0f1;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-pref-width: 160;
+    -fx-padding: 8 0;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 10;
+}
+
+#menuLateral .button:hover {
+    -fx-background-color: #34495E;
+}
+
+#menuLateral .button:focused {
+    -fx-background-color: #5a7fff;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(90,127,255,0.3), 8, 0, 0, 3);
+}
+
+/* ===== BOTÓN CERRAR SESIÓN ===== */
+.logout-btn {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.logout-btn:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+#contenidoPrincipal {
+    -fx-background-color: #ECF0F1;
+    -fx-padding: 30;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+/* ===== TEXTOS ===== */
+.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2e3a59;
+}
+
+.subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6c7a97;
+}
+
+/* ===== TARJETAS (si las vistas internas las usan) ===== */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 20;
+    -fx-spacing: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 10, 0, 0, 4);
+}
+.card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(90,127,255,0.2), 12, 0, 0, 6);
+    -fx-translate-y: -2;
+}
+
+/* ===== BOTONES PRIMARIOS ===== */
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #5a7fff, #6f89ff);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(90,127,255,0.3), 8, 0, 0, 3);
+}
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to right, #4b6ee8, #637aff);
+}
+.primary-button:pressed {
+    -fx-background-color: #4b6ee8;
+}

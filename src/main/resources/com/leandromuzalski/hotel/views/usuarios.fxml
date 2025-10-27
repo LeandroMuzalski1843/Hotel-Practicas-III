@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20;" stylesheets="@../css/usuarios.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.leandromuzalski.hotel.controllers.UsuariosController">
+
+    <Label style="-fx-font-size: 20; -fx-font-weight: bold;" text="Gestión de Usuarios" />
+
+    <TableView fx:id="tablaUsuarios" prefHeight="400" prefWidth="700">
+        <columns>
+            <TableColumn prefWidth="122.0" text="ID" />
+            <TableColumn prefWidth="448.0" text="Nombre de usuario" />
+            <TableColumn prefWidth="126.0" text="Rol" />
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER" spacing="10">
+        <Button styleClass="primary-button" text="Agregar" />
+        <Button styleClass="primary-button" text="Editar" />
+        <Button styleClass="primary-button" text="Eliminar" />
+    </HBox>
+</VBox>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20;" stylesheets="@../css/reservas.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.leandromuzalski.hotel.controllers.ReservasController">
+
+    <Label style="-fx-font-size: 20; -fx-font-weight: bold;" text="Gestión de Reservas" />
+
+    <TableView fx:id="tablaReservas" prefHeight="400" prefWidth="700">
+        <columns>
+            <TableColumn prefWidth="60" text="ID" />
+            <TableColumn prefWidth="250.0" text="Cliente" />
+            <TableColumn prefWidth="179.0" text="Habitación" />
+            <TableColumn prefWidth="204.0" text="Estado" />
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER" spacing="10">
+        <Button styleClass="primary-button" text="Nueva Reserva" />
+        <Button styleClass="primary-button" text="Editar" />
+        <Button styleClass="primary-button" text="Cancelar" />
+        <Button styleClass="primary-button" text="Ver Información" />
+    </HBox>
+</VBox>

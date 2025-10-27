@@ -1,0 +1,103 @@
+/* ===== Fondo principal ===== */
+.root-pane {
+    -fx-background-color: linear-gradient(to bottom right, #eef2f7, #fafbfc);
+}
+
+/* ===== Tarjeta de registro ===== */
+.registro-card {
+    -fx-background-color: white;
+    -fx-padding: 40 50;
+    -fx-spacing: 20;
+    -fx-alignment: center;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.08), 15, 0, 0, 6);
+    -fx-max-width: 330;
+}
+
+/* ===== Título ===== */
+.title {
+    -fx-font-size: 26px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2e3a59;
+}
+
+/* ===== Subtítulo ===== */
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6c7a97;
+}
+
+/* ===== Campos de entrada ===== */
+.input-field {
+    -fx-pref-width: 240px;
+    -fx-padding: 10 14;
+    -fx-background-color: #f5f7fa;
+    -fx-border-color: #d6dde5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #2e3a59;
+    -fx-font-size: 13px;
+    -fx-transition: all 0.2s ease-in-out;
+}
+.input-field:focused {
+    -fx-border-color: #8ba8ff;
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(three-pass-box, rgba(90,127,255,0.15), 4, 0, 0, 2);
+}
+
+/* ===== Botón Registrar ===== */
+.login-button {
+    -fx-pref-width: 240px;
+    -fx-padding: 10 0;
+    -fx-background-color: linear-gradient(to right, #5a7fff, #6f89ff);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(90,127,255,0.3), 8, 0, 0, 3);
+    -fx-transition: all 0.3s ease;
+}
+.login-button:hover {
+    -fx-background-color: linear-gradient(to right, #4b6ee8, #637aff);
+    -fx-translate-y: -1;
+}
+.login-button:pressed {
+    -fx-background-color: #4b6ee8;
+    -fx-translate-y: 0;
+}
+
+/* ===== Botón Cancelar ===== */
+.cancel-button {
+    -fx-pref-width: 240px;
+    -fx-padding: 10 0;
+    -fx-background-color: #e5e8ef;
+    -fx-text-fill: #2e3a59;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-transition: 0.3s;
+}
+.cancel-button:hover {
+    -fx-background-color: #d7dce5;
+}
+
+/* ===== Mensaje de error ===== */
+.error-label {
+    -fx-text-fill: #ff5a5a;
+    -fx-font-size: 12px;
+    -fx-padding: 4 0 0 0;
+    -fx-opacity: 0.9;
+}
+
+/* ===== Enlace de volver al login ===== */
+.register-link {
+    -fx-text-fill: #5a7fff;
+    -fx-font-size: 12px;
+}
+.register-link:hover {
+    -fx-text-fill: #2e3a59;
+    -fx-underline: true;
+}

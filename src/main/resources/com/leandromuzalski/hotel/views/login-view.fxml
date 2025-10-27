@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="root-pane" stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.leandromuzalski.hotel.controllers.LoginController">
+
+    <VBox alignment="CENTER" maxWidth="338.0" prefHeight="428.0" prefWidth="330.0" spacing="25" styleClass="login-card">
+
+
+        <!-- Título -->
+        <Label styleClass="title" text="Bienvenido" />
+
+        <!-- Subtítulo -->
+        <Label styleClass="subtitle" text="Inicia sesión para continuar" />
+
+        <!-- Campos -->
+        <VBox alignment="CENTER" spacing="12">
+            <TextField fx:id="usernameField" promptText="Usuario" styleClass="input-field" />
+            <PasswordField fx:id="passwordField" promptText="Contraseña" styleClass="input-field" />
+        </VBox>
+
+        <!-- Mensaje de error -->
+        <Label fx:id="errorLabel" styleClass="error-label" text="" />
+
+        <!-- Botones -->
+        <VBox alignment="CENTER" spacing="10">
+            <Button onAction="#manejarBotonLogin" styleClass="login-button" text="Acceder" />
+            <Button onAction="#manejarBotonCancelar" styleClass="cancel-button" text="Cancelar" />
+        </VBox>
+
+        <!-- Enlace de registro -->
+        <Hyperlink onAction="#manejarLinkRegistro" styleClass="register-link" text="¿No tienes cuenta? Regístrate aquí" />
+
+    </VBox>
+</StackPane>

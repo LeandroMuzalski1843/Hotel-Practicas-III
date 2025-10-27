@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.leandromuzalski.hotel.controllers.HomeController"
+      alignment="TOP_CENTER"
+      spacing="20"
+      stylesheets="@../css/home.css"
+      style="-fx-padding: 30;">
+
+    <!-- Logo del sistema -->
+    <ImageView fx:id="imgLogo"
+               fitWidth="140"
+               preserveRatio="true"
+               VBox.vgrow="NEVER" />
+
+    <!-- Encabezado -->
+    <Label text="Sistema de Gestión Hotelera"
+           styleClass="titulo-principal"/>
+
+    <Label text="Panel de inicio general del sistema"
+           styleClass="subtitulo"/>
+
+    <!-- Sección de resumen -->
+    <HBox spacing="25" alignment="CENTER">
+        <VBox alignment="CENTER" styleClass="card-resumen">
+            <Label text="Clientes registrados" styleClass="card-titulo"/>
+            <Label fx:id="lblTotalClientes" text="120" styleClass="card-valor"/>
+        </VBox>
+        <VBox alignment="CENTER" styleClass="card-resumen">
+            <Label text="Habitaciones disponibles" styleClass="card-titulo"/>
+            <Label fx:id="lblHabitacionesDisponibles" text="35" styleClass="card-valor"/>
+        </VBox>
+        <VBox alignment="CENTER" styleClass="card-resumen">
+            <Label text="Reservas activas" styleClass="card-titulo"/>
+            <Label fx:id="lblReservasActivas" text="18" styleClass="card-valor"/>
+        </VBox>
+    </HBox>
+
+    <!-- Gráfico de ocupación -->
+    <VBox alignment="CENTER" spacing="10">
+        <Label text="Ocupación del hotel" styleClass="seccion-titulo"/>
+        <BarChart fx:id="chartOcupacion" prefHeight="250" prefWidth="600">
+            <xAxis>
+                <CategoryAxis label="Mes"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Porcentaje (%)"/>
+            </yAxis>
+        </BarChart>
+    </VBox>
+
+
+    <!-- Pie de página -->
+    <Label text="Desarrollado por Hordeski y Muzalski © 2025"
+           styleClass="footer"/>
+
+</VBox>
+

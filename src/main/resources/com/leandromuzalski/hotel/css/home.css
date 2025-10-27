@@ -1,0 +1,74 @@
+/* ===== Estilos Generales ===== */
+.titulo-principal {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.subtitulo {
+    -fx-font-size: 16px;
+    -fx-text-fill: #555;
+    -fx-padding: 0 0 15 0;
+}
+
+.seccion-titulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+    -fx-padding: 10 0 5 0;
+}
+
+/* ===== Tarjetas de resumen ===== */
+.card-resumen {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 10;
+    -fx-padding: 15 25;
+    -fx-min-width: 160;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+}
+
+.card-titulo {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555;
+}
+
+.card-valor {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+/* ===== Botones ===== */
+.boton-principal {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-pref-width: 180px;
+    -fx-padding: 10 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.boton-principal:hover {
+    -fx-background-color: #2980b9;
+}
+
+.boton-secundario {
+    -fx-background-color: #95a5a6;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-pref-width: 180px;
+    -fx-padding: 10 16;
+    -fx-background-radius: 8;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #7f8c8d;
+}
+
+/* ===== Footer ===== */
+.footer {
+    -fx-font-size: 12px;
+    -fx-text-fill: #888;
+    -fx-padding: 20 0 0 0;
+}

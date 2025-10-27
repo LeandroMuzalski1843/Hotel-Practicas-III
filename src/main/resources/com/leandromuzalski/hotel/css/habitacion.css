@@ -1,0 +1,38 @@
+.root {
+    -fx-font-family: "Segoe UI", Roboto, sans-serif;
+    -fx-background-color: #ECF0F1;
+    -fx-padding: 25;
+    -fx-spacing: 20;
+}
+
+/* ===== TÍTULO ===== */
+.label {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e3a59;
+}
+
+/* ===== TABLA ===== */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #d6dde5;
+    -fx-border-radius: 8;
+}
+.table-view .column-header-background {
+    -fx-background-color: #f5f7fa;
+}
+.table-row-cell:selected {
+    -fx-background-color: #e8edff;
+}
+
+/* ===== BOTONES ===== */
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #5a7fff, #6f89ff);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+}
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to right, #4b6ee8, #637aff);
+}

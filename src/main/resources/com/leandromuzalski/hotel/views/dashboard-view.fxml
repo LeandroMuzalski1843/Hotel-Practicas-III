@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.leandromuzalski.hotel.controllers.DashboardController"
+            prefWidth="1000" prefHeight="600"
+            stylesheets="@../css/dashboard.css">
+
+    <left>
+        <VBox spacing="20" alignment="TOP_CENTER" styleClass="menu-lateral">
+            <VBox alignment="CENTER" spacing="5">
+                <ImageView fitHeight="60" fitWidth="60">
+                    <image>
+                        <Image url="@../img/logo.jpg"/>
+                    </image>
+                </ImageView>
+                <Label text="HotelApp" styleClass="menu-title"/>
+            </VBox>
+
+            <Separator />
+
+            <VBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                <Button text="🏠  Inicio" onAction="#handleHome" styleClass="menu-btn"/>
+                <Button text="👥  Clientes" onAction="#handleClientes" styleClass="menu-btn"/>
+                <Button text="🧑‍💼  Usuarios" onAction="#handleUsuarios" styleClass="menu-btn"/>
+                <Button text="🛏️  Habitaciones" onAction="#handleHabitaciones" styleClass="menu-btn"/>
+                <Button text="📅  Reservas" onAction="#handleReservas" styleClass="menu-btn"/>
+            </VBox>
+
+            <Pane VBox.vgrow="ALWAYS"/>
+
+            <Button text="🚪  Cerrar sesión" onAction="#cerrarSesion" styleClass="logout-btn"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contenidoPrincipal" styleClass="contenido-principal"/>
+    </center>
+
+</BorderPane>
