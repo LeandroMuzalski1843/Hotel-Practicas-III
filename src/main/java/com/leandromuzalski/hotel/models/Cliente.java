@@ -2,7 +2,7 @@ package com.leandromuzalski.hotel.models;
 
 import javafx.beans.property.*;
 
-public class Clientes {
+public class Cliente {
     private final IntegerProperty clienteId;
     private final StringProperty nombre;
     private final StringProperty correo;
@@ -11,7 +11,7 @@ public class Clientes {
     private final BooleanProperty frecuente;
 
 
-    public Clientes(int clienteId, String nombre, String correo, String telefono, boolean frecuente) {
+    public Cliente(int clienteId, String nombre, String correo, String telefono, boolean frecuente) {
         this.clienteId = new SimpleIntegerProperty(clienteId);
         this.nombre = new SimpleStringProperty(nombre);
         this.correo = new SimpleStringProperty(correo);
@@ -58,4 +58,10 @@ public class Clientes {
     public BooleanProperty frecuenteProperty() {
         return frecuente;
     }
+
+    @Override
+    public String toString() {
+        return getClienteId() + " " + getNombre(); // o como prefieras mostrarlo
+    }
+
 }

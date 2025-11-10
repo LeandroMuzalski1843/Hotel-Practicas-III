@@ -3,6 +3,8 @@ package com.leandromuzalski.hotel.DAO;
 import com.leandromuzalski.hotel.models.Usuario;
 import com.leandromuzalski.hotel.util.DataBaseConnection;
 import com.leandromuzalski.hotel.util.LoggerUtil;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import org.mindrot.jbcrypt.BCrypt;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -12,7 +14,32 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UsuarioDAO {
-    public boolean registrarUsuario(String nombre, String password,String rol) throws SQLException {
+
+    public ObservableList<Usuario> obtenerUsuarios() throws SQLException {
+        ObservableList<Usuario> lista = FXCollections.observableArrayList();
+        Connection con = DataBaseConnection.getConnection();
+        String sql = "SELECT id, nombre, password, rol FROM usuarios";
+        PreparedStatement ps = con.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            lista.add(new Usuario(
+                    rs.getInt("id"),
+                    rs.getString("nombre"),
+                    rs.getString("password"),
+                    rs.getString("rol")
+            ));
+        }
+
+        rs.close();
+        ps.close();
+        con.close();
+
+        return lista;
+    }
+
+
+    public boolean registrarUsuario(String nombre, String password, String rol) throws SQLException {
         String sql = "INSERT INTO usuarios (nombre, password, rol) VALUES (?, ?, ?)";
 
         // Encriptar la contraseña
@@ -23,7 +50,7 @@ public class UsuarioDAO {
 
             stmt.setString(1, nombre);
             stmt.setString(2, hashedPass);
-            stmt.setString(3, rol); // Rol por defecto
+            stmt.setString(3, rol);
 
             int filasInsertadas = stmt.executeUpdate();
 
@@ -37,12 +64,11 @@ public class UsuarioDAO {
 
         } catch (SQLException ex) {
             LoggerUtil.error("Error al registrar usuario: " + nombre, ex);
-            throw ex; // se relanza para manejarlo en el controlador
+            throw ex;
         }
     }
 
     public Usuario obtenerUsuario(String nombre) {
-        // Consulta actualizada: también obtenemos el rol
         String consulta = "SELECT id, password, rol FROM usuarios WHERE nombre = ? LIMIT 1";
 
         try (Connection conn = DataBaseConnection.getConnection()) {
@@ -54,16 +80,13 @@ public class UsuarioDAO {
             if (rs.next()) {
                 int id = rs.getInt("id");
                 String passwordEncriptada = rs.getString("password");
-                String rol = rs.getString("rol"); // Nuevo campo leído
-
-                // Retornamos el usuario con todos los atributos
+                String rol = rs.getString("rol");
                 return new Usuario(id, nombre, passwordEncriptada, rol);
             }
         } catch (SQLException ex) {
             LoggerUtil.error("Error al obtener usuario desde la base de datos.", ex);
         }
 
-        // Si no se encuentra el usuario, retornamos null
         return null;
     }
 
@@ -107,6 +130,72 @@ public class UsuarioDAO {
         }
         return usuarios;
     }
+
+    public boolean actualizarUsuario(Usuario usuario, String nuevaContrasenia) throws SQLException {
+        // Si no hay nueva contraseña, armamos el SQL sin el campo password
+        String sql;
+        boolean actualizarPassword = (nuevaContrasenia != null && !nuevaContrasenia.isEmpty());
+
+        if (actualizarPassword) {
+            sql = "UPDATE usuarios SET nombre = ?, password = ?, rol = ? WHERE id = ?";
+        } else {
+            sql = "UPDATE usuarios SET nombre = ?, rol = ? WHERE id = ?";
+        }
+
+        try (Connection conn = DataBaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, usuario.getNombreUsuario());
+
+            if (actualizarPassword) {
+                String passwordHasheado = BCrypt.hashpw(nuevaContrasenia, BCrypt.gensalt());
+                stmt.setString(2, passwordHasheado);
+                stmt.setString(3, usuario.getRol());
+                stmt.setInt(4, usuario.getUsuarioId());
+            } else {
+                stmt.setString(2, usuario.getRol());
+                stmt.setInt(3, usuario.getUsuarioId());
+            }
+
+            int filas = stmt.executeUpdate();
+
+            if (filas > 0) {
+                LoggerUtil.info("Usuario actualizado correctamente: " + usuario.getNombreUsuario());
+                return true;
+            } else {
+                LoggerUtil.warn("No se actualizó ningún usuario con ID: " + usuario.getUsuarioId());
+                return false;
+            }
+
+        } catch (SQLException ex) {
+            LoggerUtil.error("Error al actualizar usuario: " + usuario.getNombreUsuario(), ex);
+            throw ex;
+        }
+    }
+
+    public boolean eliminarUsuario(int idUsuario) throws SQLException {
+        String sql = "DELETE FROM usuarios WHERE id = ?";
+
+        try (Connection conn = DataBaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, idUsuario);
+            int filasAfectadas = stmt.executeUpdate();
+
+            if (filasAfectadas > 0) {
+                LoggerUtil.info("Usuario eliminado correctamente. ID: " + idUsuario);
+                return true;
+            } else {
+                LoggerUtil.warn("No se encontró usuario para eliminar con ID: " + idUsuario);
+                return false;
+            }
+
+        } catch (SQLException ex) {
+            LoggerUtil.error("Error al eliminar usuario con ID: " + idUsuario, ex);
+            throw ex;
+        }
+    }
+
 
 
 }

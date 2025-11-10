@@ -36,9 +36,6 @@ public class LoginController {
         Usuario usuarioLogueado = usuarioDAO.comprobarLogin(username, password);
 
         if (usuarioLogueado != null) {
-            // Login exitoso
-            Alerta.mostrarAlerta("Login exitoso", "Bienvenido, " + usuarioLogueado.getNombreUsuario() + "!");
-
             // 2. Muestra la ventana principal
             cargarVentanaPrincipal(usuarioLogueado.getUsuarioId());
 
@@ -74,23 +71,8 @@ public class LoginController {
     }
 
 
-    @FXML
-    private void manejarLinkRegistro() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/leandromuzalski1843/sistema/registro-view" +
-                    ".fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) usernameField.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Registro de Usuario");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 
 
-    public void manejarLinkRegistro(ActionEvent actionEvent) {
-    }
 
     public void manejarBotonCancelar(ActionEvent actionEvent) {
         System.exit(0);

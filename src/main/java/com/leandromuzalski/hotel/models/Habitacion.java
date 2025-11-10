@@ -2,23 +2,24 @@ package com.leandromuzalski.hotel.models;
 
 import javafx.beans.property.*;
 
-public class Habitación {
+public class Habitacion {
     private final IntegerProperty habitacionId;
     private final IntegerProperty capacidad;
     private final StringProperty tipo;
     private final StringProperty tipoCama;
     private final StringProperty caracteristicas;
-    private final FloatProperty precio;
+    private final DoubleProperty precio;
     private final StringProperty estado;
 
 
-    public Habitación(int habitacionId,int capacidad, String tipo, String tipoCama, String caracteristicas, float precio, String estado) {
+    public Habitacion(int habitacionId, int capacidad, String tipo, String tipoCama, String caracteristicas, double precio
+            , String estado) {
         this.habitacionId = new SimpleIntegerProperty(habitacionId);
         this.capacidad = new SimpleIntegerProperty(capacidad);
         this.tipo = new SimpleStringProperty(tipo);
         this.tipoCama = new SimpleStringProperty(tipoCama);
         this.caracteristicas = new SimpleStringProperty(caracteristicas);
-        this.precio = new SimpleFloatProperty(precio);
+        this.precio = new SimpleDoubleProperty(precio);
         this.estado = new SimpleStringProperty(estado);
     }
 
@@ -62,11 +63,11 @@ public class Habitación {
         return caracteristicas;
     }
 
-    public float getPrecio() {
+    public Double getPrecio() {
         return precio.get();
     }
 
-    public FloatProperty precioProperty() {
+    public DoubleProperty precioProperty() {
         return precio;
     }
 
@@ -77,4 +78,10 @@ public class Habitación {
     public StringProperty estadoProperty() {
         return estado;
     }
+
+    @Override
+    public String toString() {
+        return "Habitación " + getTipo() + " -  $" + getPrecio();
+    }
+
 }

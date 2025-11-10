@@ -19,8 +19,20 @@ module com.leandromuzalski.hotel {
     opens com.leandromuzalski.hotel.controllers to javafx.fxml;
     exports com.leandromuzalski.hotel.controllers;
 
+    opens com.leandromuzalski.hotel.controllers.usuario to javafx.fxml;
+    exports com.leandromuzalski.hotel.controllers.usuario;
+
+    opens com.leandromuzalski.hotel.controllers.clientes to javafx.fxml;
+    exports com.leandromuzalski.hotel.controllers.clientes;
+
+    opens com.leandromuzalski.hotel.controllers.habitacion to javafx.fxml;
+    exports com.leandromuzalski.hotel.controllers.habitacion;
+
     opens com.leandromuzalski.hotel.DAO to javafx.fxml;
     exports com.leandromuzalski.hotel.DAO;
+
+    exports com.leandromuzalski.hotel.controllers.reserva;
+    opens com.leandromuzalski.hotel.controllers.reserva to javafx.fxml;
 
 
 }

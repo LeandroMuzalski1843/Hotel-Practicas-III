@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.leandromuzalski.hotel.controllers.habitacion.AgregarController"
+      alignment="CENTER"
+      spacing="25"
+      styleClass="root"
+      stylesheets="@../../css/habitacion/agregar.css">
+
+    <!-- CONTENEDOR DEL FORMULARIO -->
+    <VBox fx:id="formContainer" styleClass="form-container">
+
+        <!-- TÍTULO -->
+        <Label text="Agregar Habitación" styleClass="form-title" />
+
+        <!-- CAMPOS -->
+        <VBox spacing="15" styleClass="form-fields">
+
+            <TextField fx:id="txtCapacidad" promptText="Capacidad (número de personas)" />
+            <TextField fx:id="txtTipo" promptText="Tipo de habitación (Ej: Suite, Doble...)" />
+            <TextField fx:id="txtTipoCama" promptText="Tipo de cama (Ej: King, Queen, Twin...)" />
+
+            <TextArea fx:id="txtCaracteristicas"
+                      promptText="Características adicionales"
+                      prefRowCount="3"
+                      wrapText="true" />
+
+            <TextField fx:id="txtPrecio" promptText="Precio por noche" />
+
+        </VBox>
+
+        <!-- BOTONES -->
+        <HBox alignment="CENTER" spacing="15">
+            <Button fx:id="btnGuardar"
+                    text="Guardar"
+                    styleClass="primary-button"
+                    onAction="#guardarHabitacion" />
+
+            <Button fx:id="btnCancelar"
+                    text="Cancelar"
+                    styleClass="secondary-button"
+                    onAction="#cancelar" />
+        </HBox>
+
+    </VBox>
+</VBox>

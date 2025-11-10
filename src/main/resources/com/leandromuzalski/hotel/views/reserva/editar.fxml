@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.leandromuzalski.hotel.controllers.reserva.EditarController"
+      stylesheets="@../../css/reserva/agregar.css">
+
+    <Label text="Editar Reserva" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+    <GridPane hgap="10" vgap="10" alignment="CENTER">
+        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+        <Label text="Cliente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbCliente" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Habitación:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbHabitacion" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Fecha Entrada:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpEntrada" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Fecha Salida:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpSalida" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Abono Inicial:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAbonoInicial" promptText="Ej: 1000" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Total Calculado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <Label fx:id="lblTotal" text="—" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="lblError" textFill="red" style="-fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="btnGuardar" text="Guardar Cambios" styleClass="primary-button" onAction="#guardarCambios"/>
+        <Button fx:id="btnCancelar" text="Cancelar" styleClass="primary-button" onAction="#cerrarEdicion"/>
+    </HBox>
+</VBox>

@@ -4,7 +4,10 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 
@@ -29,28 +32,46 @@ public class DashboardController {
 
     @FXML
     private void handleClientes(ActionEvent event) {
-        cargarVista("/com/leandromuzalski/hotel/views/clientes.fxml");
+        cargarVista("/com/leandromuzalski/hotel/views/clientes/clientes.fxml");
     }
 
     @FXML
     private void handleUsuarios(ActionEvent event) {
-        cargarVista("/com/leandromuzalski/hotel/views/usuarios.fxml");
+        cargarVista("/com/leandromuzalski/hotel/views/usuario/usuarios.fxml");
     }
 
     @FXML
     private void handleReservas(ActionEvent event) {
-        cargarVista("/com/leandromuzalski/hotel/views/reserva.fxml");
+        cargarVista("/com/leandromuzalski/hotel/views/reserva/reserva.fxml");
     }
 
     @FXML
     private void handleHabitaciones(ActionEvent event) {
-        cargarVista("/com/leandromuzalski/hotel/views/habitacion.fxml");
+        cargarVista("/com/leandromuzalski/hotel/views/habitacion/habitacion.fxml");
     }
 
     @FXML
     private void cerrarSesion(ActionEvent event) {
-        // En el futuro podrías redirigir al login en lugar de cerrar la app
-        System.exit(0);
+        try {
+            // Cargar la vista del login
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/leandromuzalski/hotel/views/login" +"-view" +
+                    ".fxml"));
+            Parent loginRoot = loader.load();
+
+            // Crear una nueva ventana (Stage) para el login
+            Stage loginStage = new Stage();
+            loginStage.setScene(new Scene(loginRoot));
+            loginStage.setTitle("Iniciar sesión");
+            loginStage.centerOnScreen();
+            loginStage.show();
+
+            // Cerrar la ventana actual (Dashboard)
+            Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            actualStage.close();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**

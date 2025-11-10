@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.leandromuzalski.hotel.controllers.clientes.AgregarController"
+            stylesheets="@../../css/clientes/agregar.css"
+            prefHeight="400.0" prefWidth="600.0">
+
+    <VBox alignment="CENTER" spacing="15"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          styleClass="form-container">
+
+        <!-- Título -->
+        <Label text="Agregar Cliente" styleClass="form-title" />
+
+        <!-- Campos -->
+        <VBox spacing="10" styleClass="form-fields">
+            <TextField fx:id="txtNombre" promptText="Nombre completo" />
+            <TextField fx:id="txtCorreo" promptText="Correo electrónico" />
+            <TextField fx:id="txtTelefono" promptText="Teléfono" />
+        </VBox>
+
+        <!-- Etiqueta para mostrar errores -->
+        <Label fx:id="lblError" text="" textFill="red" style="-fx-font-size: 13px;" />
+
+        <!-- Botones -->
+        <HBox spacing="15" alignment="CENTER">
+            <Button text="Guardar" onAction="#guardarCliente" styleClass="primary-button" />
+            <Button text="Cancelar" onAction="#cerrarVentana" styleClass="secondary-button" />
+        </HBox>
+
+    </VBox>
+
+</AnchorPane>

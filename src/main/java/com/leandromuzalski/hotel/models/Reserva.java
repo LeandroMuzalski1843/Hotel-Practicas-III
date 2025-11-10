@@ -10,18 +10,46 @@ public class Reserva {
     private final IntegerProperty habitacionId;
     private final ObjectProperty<LocalDate> fechaEntrada;
     private final ObjectProperty<LocalDate> fechaSalida;
-    private final FloatProperty abonoInicial;
+    private final DoubleProperty abonoInicial;
+    private final DoubleProperty total;
     private final StringProperty estado;
 
-    public Reserva(int reservaId,int clienteId, int habitacionId,LocalDate fechaEntrada, LocalDate fechaSalida,String estado, float abonoInicial) {
+    private String nombreCliente;
+    private String nombreHabitacion;
+
+    public Reserva(int reservaId,int clienteId, int habitacionId,LocalDate fechaEntrada, LocalDate fechaSalida,
+                   String estado, double total,double abonoInicial) {
         this.reservaId = new SimpleIntegerProperty(reservaId);
         this.clienteId = new SimpleIntegerProperty(clienteId);
         this.habitacionId = new SimpleIntegerProperty(habitacionId);
         this.fechaEntrada = new SimpleObjectProperty<>(fechaEntrada);
         this.fechaSalida = new SimpleObjectProperty<>(fechaSalida);
         this.estado = new SimpleStringProperty(estado);
-        this.abonoInicial = new SimpleFloatProperty(abonoInicial);
+        this.total = new SimpleDoubleProperty(total);
+        this.abonoInicial = new SimpleDoubleProperty(abonoInicial);
     }
+
+
+    // Constructor nuevo (solo para uso del DAO)
+    public Reserva(int reservaId, int clienteId, int habitacionId,
+                   LocalDate fechaEntrada, LocalDate fechaSalida,
+                   double abonoInicial, double total, String estado,
+                   String nombreCliente, String nombreHabitacion) {
+        this.reservaId = new SimpleIntegerProperty(reservaId);
+        this.clienteId = new SimpleIntegerProperty(clienteId);
+        this.habitacionId = new SimpleIntegerProperty(habitacionId);
+        this.fechaEntrada = new SimpleObjectProperty<>(fechaEntrada);
+        this.fechaSalida = new SimpleObjectProperty<>(fechaSalida);
+        this.abonoInicial = new SimpleDoubleProperty(abonoInicial);
+        this.total = new SimpleDoubleProperty(total);
+        this.estado = new SimpleStringProperty(estado);
+        this.nombreCliente = nombreCliente;
+        this.nombreHabitacion = nombreHabitacion;
+    }
+
+    public String getNombreCliente() { return nombreCliente; }
+    public String getNombreHabitacion() { return nombreHabitacion; }
+
 
     public int getReservaId() {
         return reservaId.get();
@@ -63,12 +91,20 @@ public class Reserva {
         return fechaSalida;
     }
 
-    public float getAbonoInicial() {
+    public double getAbonoInicial() {
         return abonoInicial.get();
     }
 
-    public FloatProperty abonoInicialProperty() {
+    public DoubleProperty abonoInicialProperty() {
         return abonoInicial;
+    }
+
+    public double getTotal() {
+        return total.get();
+    }
+
+    public DoubleProperty totalProperty() {
+        return total;
     }
 
     public String getEstado() {
@@ -78,4 +114,5 @@ public class Reserva {
     public StringProperty estadoProperty() {
         return estado;
     }
+
 }

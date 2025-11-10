@@ -29,8 +29,5 @@
             <Button onAction="#manejarBotonCancelar" styleClass="cancel-button" text="Cancelar" />
         </VBox>
 
-        <!-- Enlace de registro -->
-        <Hyperlink onAction="#manejarLinkRegistro" styleClass="register-link" text="¿No tienes cuenta? Regístrate aquí" />
-
     </VBox>
 </StackPane>

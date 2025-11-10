@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.leandromuzalski.hotel.controllers.clientes.EditarController"
+            stylesheets="@../../css/clientes/agregar.css"
+            prefHeight="400.0" prefWidth="600.0">
+
+    <VBox alignment="CENTER" spacing="15" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          styleClass="form-container">
+
+        <Label text="Editar Cliente" styleClass="form-title" />
+
+        <VBox spacing="10" styleClass="form-fields">
+            <TextField fx:id="txtNombre" promptText="Nombre completo" />
+            <TextField fx:id="txtCorreo" promptText="Correo electrónico" />
+            <TextField fx:id="txtTelefono" promptText="Teléfono" />
+        </VBox>
+
+        <Label fx:id="lblError" textFill="red" />
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button text="Guardar Cambios" onAction="#guardarCambios" styleClass="primary-button" />
+            <Button text="Cancelar" onAction="#cerrarVentana" styleClass="secondary-button" />
+        </HBox>
+    </VBox>
+
+</AnchorPane>

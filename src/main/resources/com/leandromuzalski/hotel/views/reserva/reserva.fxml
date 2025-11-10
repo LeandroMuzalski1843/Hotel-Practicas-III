@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20;"
+      stylesheets="@../../css/reserva/reservas.css"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.leandromuzalski.hotel.controllers.reserva.ReservasController">
+
+    <!-- Título -->
+    <Label text="Gestión de Reservas"
+           style="-fx-font-size: 20; -fx-font-weight: bold;" />
+
+    <!-- Tabla de Reservas -->
+    <TableView fx:id="tablaReservas" prefHeight="400" prefWidth="800">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="60.0" text="ID" />
+            <TableColumn fx:id="colCliente" prefWidth="250.0" text="Cliente" />
+            <TableColumn fx:id="colHabitacion" prefWidth="180.0" text="Habitación" />
+            <TableColumn fx:id="colEstado" prefWidth="200.0" text="Estado" />
+        </columns>
+    </TableView>
+
+    <!-- Botones de acción -->
+    <HBox alignment="CENTER" spacing="10">
+        <Button styleClass="primary-button" text="Nueva Reserva" onAction="#agregarReserva" />
+        <Button fx:id="btnEditar" styleClass="primary-button" text="Editar" onAction="#editarReserva" />
+        <Button fx:id="btnCancelar" styleClass="primary-button" text="Cancelar" onAction="#cancelarReserva" />
+        <Button fx:id="btnConfirmar" styleClass="primary-button" text="Confirmar" onAction="#confirmarReserva" />
+        <Button fx:id="btnVerInfo" styleClass="primary-button" text="Ver Información" onAction="#verInformacion" />
+        <Button fx:id="btnSalida" styleClass="primary-button" text="Salida del Cliente" onAction="#salidaCliente" />
+    </HBox>
+
+</VBox>

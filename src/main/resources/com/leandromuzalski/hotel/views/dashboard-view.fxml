@@ -19,7 +19,7 @@
                         <Image url="@../img/logo.jpg"/>
                     </image>
                 </ImageView>
-                <Label text="HotelApp" styleClass="menu-title"/>
+                <Label text="Sistema Reserva" styleClass="menu-title"/>
             </VBox>
 
             <Separator />

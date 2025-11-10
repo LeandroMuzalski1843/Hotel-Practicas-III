@@ -1,0 +1,67 @@
+.root {
+    -fx-font-family: "Segoe UI", Roboto, sans-serif;
+    -fx-background-color: linear-gradient(to bottom right, #eef2f7, #f7f9fb);
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.form-container {
+    -fx-background-color: white;
+    -fx-padding: 30;
+    -fx-max-width: 380;
+    -fx-border-radius: 15;
+    -fx-background-radius: 15;
+    -fx-alignment: center;
+    -fx-spacing: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 4);
+}
+
+/* ===== TÍTULO ===== */
+.form-title {
+    -fx-font-size: 22;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e3a59;
+}
+
+/* ===== CAMPOS ===== */
+.form-fields TextField {
+    -fx-background-color: #f7f9fc;
+    -fx-border-color: #d0d7de;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+    -fx-font-size: 14;
+    -fx-pref-width: 260;
+}
+
+.form-fields TextField:focused {
+    -fx-border-color: #5a7fff;
+    -fx-background-color: white;
+}
+
+/* ===== BOTONES ===== */
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #5a7fff, #6f89ff);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 5, 0, 0, 2);
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to right, #4b6ee8, #637aff);
+}
+
+.secondary-button {
+    -fx-background-color: #e6ebf3;
+    -fx-text-fill: #2e3a59;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #d4dae6;
+}
